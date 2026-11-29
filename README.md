@@ -1,9 +1,4 @@
 <p align="center">
-  <img src="https://www.gitskins.com/api/section/hero?username=raedmosaed0&theme=satan&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F327103454%3Fu%3D5ab1e6159537e91f634824f294b5dab2fab9cb71%26v%3D4" alt="raedmosaed0 hero visual" />
-</p>
-
-
-<p align="center">
 <img src="https://mark.sylphx.com/api/v1/mark/hero.svg?text=Raed+Mosaed&amp;theme=mono&amp;animation=fade" alt="Raed Mosaed" />
 </p>
 
