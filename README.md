@@ -1,67 +1,35 @@
+<p align="center"><img src="./assets/hero.svg" width="100%" alt="Raed Mosaed, full-stack developer, founder and CEO of AMRIX"></p>
 
+<p align="center">I turn ideas into working digital products, from interfaces to backends.<br>I run <a href="https://amrix.org"><b>AMRIX</b></a>, a web development company based in Egypt.</p>
 
-<div align="center">
+<p align="center"><a href="https://amrix.org"><img src="./assets/btn-web.svg" width="160" alt="AMRIX website"></a> <a href="https://github.com/raedmosaed0?tab=repositories"><img src="./assets/btn-github.svg" width="192" alt="My repositories"></a></p>
 
-<img src="https://mark.sylphx.com/api/v1/mark/hero.svg?text=Raed+Mosaed&theme=mono&animation=fade" width="100%" alt="Raed Mosaed" />
+<!-- PLACEHOLDER: add social links here, e.g. <a href="YOUR_LINKEDIN_URL">LinkedIn</a> · <a href="mailto:YOUR_EMAIL">Email</a> -->
 
-### Full-Stack Developer · Founder & CEO of AMRIX
+<p><img src="./assets/title-work.svg" width="100%" alt="Selected work"></p>
 
-Building digital experiences, scalable applications, and solutions that matter.
+<p align="center"><a href="https://amrix.org"><img src="./assets/card-amrix.svg" width="100%" alt="AMRIX"></a><br><sub>My web development company. <a href="https://amrix.org">Visit amrix.org</a></sub></p>
 
-</div>
+<p align="center"><a href="https://impasto-pos-system.vercel.app/"><img src="./assets/card-impasto.svg" width="49%" alt="Impasto POS"></a> <a href="https://inkfolio-dev.vercel.app/"><img src="./assets/card-inkfolio.svg" width="49%" alt="Inkfolio"></a><br>
+<sub><b>Impasto POS:</b> restaurant POS and management system for IMPASTO. <a href="https://github.com/raedmosaed0/Impasto-Pos-System">Code</a><br>
+<b>Inkfolio:</b> [ADD DESCRIPTION]. <a href="https://github.com/raedmosaed0/Inkfolio-dev">Code</a></sub></p>
 
----
+<p align="center"><a href="#planora-url-placeholder"><img src="./assets/card-planora.svg" width="49%" alt="Planora"></a> <a href="#cubex-url-placeholder"><img src="./assets/card-cubex.svg" width="49%" alt="CUBEX"></a><br>
+<sub><b>Planora:</b> [ADD DESCRIPTION AND LINK]<br><b>CUBEX:</b> [ADD DESCRIPTION AND LINK]</sub></p>
 
-## About Me
+<p><img src="./assets/title-stack.svg" width="100%" alt="Across the stack"></p>
+<p><img src="./assets/stack.svg" width="100%" alt="Technologies by layer"></p>
+<details><summary>Read the stack as text</summary>
+<ul><li><b>Interface:</b> JavaScript, TypeScript, React, Vue, Next.js, Tailwind CSS, Three.js, HTML, CSS</li><li><b>Server:</b> Node.js, Express, Python, PHP, C, C++</li><li><b>Data:</b> MongoDB, PostgreSQL, MySQL, SQLite</li><li><b>Delivery:</b> Git, GitHub, Docker, Cloudflare, Vercel</li></ul>
+</details>
 
-I'm **Raed Mosaed**, a Full-Stack Developer and Founder & CEO of **AMRIX**, a web development company based in Egypt.
+<p><img src="./assets/title-now.svg" width="100%" alt="On the bench"></p>
+<p align="center">Sharpening my engineering skills and building projects that solve real problems.<br>
+Web applications, APIs and integrations, automation bots, and SaaS products.<br>
+<a href="https://github.com/raedmosaed0">See my GitHub activity</a></p>
 
-I enjoy turning ideas into functional digital products, from clean and intuitive interfaces to backend systems and complete web applications.
+<!-- OPTIONAL: Spotify. Delete from here to END SPOTIFY to remove it. -->
+<p align="center"><img src="https://spotify-recently-played.jeffreyca.workers.dev/svg?user=31hnv2ufcutbgjtdkejxmk4ngpie&amp;count=4&amp;width=380&amp;radius=17&amp;header=0&amp;logo=0&amp;avatar=0&amp;progress=0&amp;username=off&amp;bg_color=101012&amp;artist_color=c9c1ba&amp;meta_color=9c948d&amp;accent_color=f05a28" width="380" alt="Spotify recently played"></p>
+<!-- END SPOTIFY -->
 
-My main interests include:
-
-- **Full-Stack Development** — Building modern, responsive web applications.
-- **Backend Engineering** — Developing APIs, server-side applications, and integrations.
-- **Database Design** — Working with structured and NoSQL databases.
-- **Automation** — Creating bots, integrations, and workflow automation.
-- **Product Development** — Building digital products and SaaS platforms.
-
-Currently focused on improving my engineering skills and building projects that solve real-world problems.
-
----
-
-## Tech Stack
-
-<p align="left">
-<img src="https://skillicons.dev/icons?i=html,css,js,ts,python,php,c,cpp,react,nextjs,vue,tailwind,sass,threejs,vite,nodejs,express,nestjs,django,discordjs,mongodb,postgres,mysql,sqlite,supabase,firebase,redis,git,github,npm,vscode,bash,linux,docker,cloudflare,vercel,aws,azure,gcp,figma,ps,ai,ae,pr,blender&theme=dark" />
-</p>
-
----
-
-# 📊 GitHub Stats:
-
-<br/>
-<br/>
-
----
-
-## Currently Listening To
-
-<div align="center">
-
-<img src="https://spotify-recently-played.jeffreyca.workers.dev/svg?user=31hnv2ufcutbgjtdkejxmk4ngpie&count=4&width=380&radius=17&header=0&logo=0&avatar=0&progress=0&username=off&bg_color=111418&artist_color=b6c1ce&meta_color=b6c1ce&accent_color=6cea87" width="380" alt="Spotify Recently Played" />
-
-</div>
-
----
-
-<div align="center">
-
-**Build. Innovate. Scale.**
-
-*Always learning. Always building.*
-
-<img src="https://komarev.com/ghpvc/?username=raedmosaed0&style=flat-square&color=555555&label=PROFILE+VIEWS" />
-
-</div>
-
+<p><img src="./assets/footer.svg" width="100%" alt="Build. Innovate. Scale."></p>
