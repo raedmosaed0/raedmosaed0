@@ -8,6 +8,8 @@ SQL and REST APIs are listed in the alt text only: they have no official logo.
 **Projects:** put a screenshot in `assets/projects/shots/<name>.png`, edit the `card(...)` lines in
 `scripts/generate-graphics.py`, run it, then edit the descriptions and links in `README.md`.
 
-**Publi:** add `shots/publi.png`, rerun the script, and fill in the two `PUBLI` comments in `README.md`.
+**Buttons:** edit the list at the end of `scripts/generate-graphics.py`.
+
+After changing the stack heading, run the graphics script, then the marquee script.
 
 **Check:** `python scripts/validate-assets.py`
