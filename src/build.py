@@ -7,7 +7,7 @@ from fontTools.pens.svgPathPen import SVGPathPen
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FD = os.environ.get("FONT_DIR", "/usr/share/fonts/truetype/google-fonts")
 F = {w: TTFont(f"{FD}/Poppins-{w}.ttf") for w in ("Bold", "Medium", "Regular")}
-BG, PANEL, OR, WARM, INK, MUTE, LINE = "#101012", "#17171A", "#F05A28", "#FF9A56", "#F3EEE8", "#9C948D", "#2C2A2B"
+BG, PANEL, OR, WARM, INK, MUTE, LINE = "#101012", "#17171A", "#E11D2E", "#FF5A5F", "#F3EEE8", "#9C948D", "#2C2A2B"
 
 def text(s, x, y, size, w="Bold", fill=INK, maxw=None, extra=""):
     """Text converted to paths, so it looks identical on every machine."""
@@ -23,6 +23,7 @@ CSS = """.flow{stroke-dasharray:14 220;animation:flow 5s linear infinite}@keyfra
 .float{animation:float 6s ease-in-out infinite}@keyframes float{50%{transform:translateY(-10px)}}
 .pulse{animation:pulse 3s ease-in-out infinite}@keyframes pulse{50%{opacity:.25}}
 .draw{stroke-dasharray:60 12;animation:draw 3s linear infinite}@keyframes draw{to{stroke-dashoffset:-72}}
+.wave{animation:wave 3s ease-in-out infinite}@keyframes wave{50%{opacity:.7}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}"""
 
 def save(name, w, h, body, label):
@@ -77,23 +78,32 @@ def art(k):
     if k == "planora":
         return "".join(f'<circle cx="440" cy="112" r="{r}" fill="none" stroke="{LINE}" stroke-width="2"/>' + path(f"M{440-r} 112a{r} {r} 0 1 1 {r} {r}", OR if i != 1 else WARM, 5, "flow", f'style="animation-delay:-{i}s"') + node(440+r,112,6,i) for i,r in enumerate((34,62,92))) + node(440,112,12)
     if k == "impasto":
-        return "".join(path(f"M250 {y}C340 {y-80} 420 {y+50} 570 {y-55}", c, 24, extra=f'opacity="{o}"') for y,c,o in ((105,"#7A3420",1),(145,OR,1),(185,WARM,.9))) + path("M262 139C345 72 425 190 558 96", "#FFE0C7", 3, "draw")
+        return "".join(path(f"M250 {y}C340 {y-80} 420 {y+50} 570 {y-55}", c, 24, extra=f'opacity="{o}"') for y,c,o in ((105,"#6E0F1C",1),(145,OR,1),(185,WARM,.9))) + path("M262 139C345 72 425 190 558 96", "#FFD6D9", 3, "draw")
     if k == "inkfolio":
         return path("M270 175C340 0 450 240 565 60", INK, 5) + route("M270 175C340 0 450 240 565 60") + path("M270 175L340 0M450 240L565 60", MUTE, 1.5, extra='stroke-dasharray="5 6"') + node(340,12) + node(450,200,6,1) + poly([(565,60),(525,75),(540,105)], OR)
     s, u = "", 34  # cubex: isometric 3x3x3
     for i in range(3):
         for j in range(3):
-            for a,b,c,d,col in [((0,0),(1,1),(0,2),(-1,1),OR if (i+j)%2==0 else "#3A2A25")]:
+            for a,b,c,d,col in [((0,0),(1,1),(0,2),(-1,1),OR if (i+j)%2==0 else "#3A2024")]:
                 ox, oy = 440+(i-j)*u, 12+(i+j)*u*.5
                 s += poly([(ox,oy),(ox+u,oy+u/2),(ox,oy+u),(ox-u,oy+u/2)], col, BG, f'stroke-width="4" class="{"pulse" if (i*j)==1 or i+j==0 else ""}"')
             lx, ly = 338+i*u, 63+i*u*.5+j*u
             s += poly([(lx,ly),(lx+u,ly+u/2),(lx+u,ly+u*1.5),(lx,ly+u)], "#242225", BG, 'stroke-width="4"')
             rx, ry = 440+i*u, 114-i*u*.5+j*u
-            s += poly([(rx,ry),(rx+u,ry-u/2),(rx+u,ry+u/2),(rx,ry+u)], "#78331F" if (i,j)==(1,1) else "#1D1B1E", BG, 'stroke-width="4"')
+            s += poly([(rx,ry),(rx+u,ry-u/2),(rx+u,ry+u/2),(rx,ry+u)], "#7A141F" if (i,j)==(1,1) else "#1D1B1E", BG, 'stroke-width="4"')
     return s
 
-for k, name in (("amrix","AMRIX"),("planora","Planora"),("impasto","Impasto POS"),("inkfolio","Inkfolio"),("cubex","CUBEX")):
-    save(f"card-{k}", 600, 300, frame(600,300) + art(k) + path("M28 232H572") + text(name, 30, 278, 34) + path("M545 274l20 -20M548 254h17v17", OR, 3), name)
+import base64, io
+from PIL import Image
+def shot(k):
+    f = ROOT / "assets" / "shots" / f"{k}.png"
+    if not f.exists():
+        return f'<g transform="translate(-140 45)">{art(k)}</g>' + text("Screenshot coming soon", 186, 300, 20, "Regular", MUTE)
+    im = Image.open(f).convert("RGB"); im.thumbnail((1000, 1000)); b = io.BytesIO(); im.save(b, "JPEG", quality=84)
+    return f'<image x="6" y="6" width="588" height="328" preserveAspectRatio="xMidYMin slice" clip-path="url(#c)" href="data:image/jpeg;base64,{base64.b64encode(b.getvalue()).decode()}"/>'
+for k, edge in (("planora","#FF5A5F"),("impasto","#E11D2E"),("inkfolio","#B3122A"),("cubex","#FF2E44")):
+    save(f"card-{k}", 600, 340, '<defs><clipPath id="c"><rect x="6" y="6" width="588" height="328" rx="16"/></clipPath></defs>' + frame(600,340) + shot(k)
+         + f'<rect x="4" y="4" width="592" height="332" rx="18" fill="none" stroke="{edge}" stroke-width="8"/>', k)
 
 rows = [("Interface", "JavaScript  TypeScript  React  Vue  Next.js  Tailwind CSS  Three.js  HTML  CSS"),
         ("Server", "Node.js  Express  Python  PHP  C  C++"),
@@ -112,14 +122,34 @@ def button(name, label, icon, w):
 button("btn-web", "amrix.org", "M26 32a12 12 0 1 0 24 0a12 12 0 1 0-24 0M26 32h24M38 20c-9 7-9 17 0 24M38 20c9 7 9 17 0 24", 200)
 button("btn-github", "Repositories", "M30 24l-8 8 8 8M46 24l8 8-8 8M41 20l-6 24", 240)
 
-save("footer", 1200, 260, frame(1200,260) + "".join(route(f"M0 {y}C300 {y} 340 130 560 130", i) + route(f"M1200 {y}C900 {y} 860 130 640 130", i+2) for i,y in enumerate((35,95,165,225)))
-     + slab(600,115,48,14,OR,OR) + node(600,115,9) + text("Build. Innovate. Scale.", 455, 232, 28, "Medium", maxw=290), "Build. Innovate. Scale.")
+GLYPHS = {"R":"11110 10001 10001 11110 10100 10010 10001","A":"01110 10001 10001 11111 10001 10001 10001",
+ "E":"11111 10000 10000 11110 10000 10000 11111","D":"11110 10001 10001 10001 10001 10001 11110",
+ "M":"10001 11011 10101 10101 10001 10001 10001","O":"01110 10001 10001 10001 10001 10001 01110",
+ "S":"01111 10000 10000 01110 00001 00001 11110"}
+cols = []
+for n, word in enumerate(("RAED", "MOSAED")):
+    if n: cols += ["0"*7]*3
+    for i, c in enumerate(word):
+        if i: cols.append("0"*7)
+        cols += ["".join(r[x] for r in GLYPHS[c].split()) for x in range(5)]
+left = (66-len(cols))//2; cols = ["0"*7]*left + cols; cols += ["0"*7]*(66-len(cols))
+cells = "".join(f'<rect x="{8+x*18}" y="{16+y*18}" width="14" height="14" rx="3" fill="{("#E11D2E","#FF3B4A","#B3122A")[(x+y*2)%3] if v=="1" else "#221A1D"}"' + (f' class="wave" style="animation-delay:-{(66-x)*.05:.2f}s"' if v=="1" else "") + "/>" for x,col in enumerate(cols) for y,v in enumerate(col))
+save("footer", 1200, 154, frame(1200,154) + cells, "Raed Mosaed")
 
 # README (plain HTML, so the preview can embed it byte for byte)
 def img(n, w="100%", alt=""): return f'<img src="./assets/{n}.svg" width="{w}" alt="{alt or n}">'
 def card(n, href, alt, w="49%"): return f'<a href="{href}">{img("card-"+n, w, alt)}</a>'
 GH = "https://github.com/raedmosaed0"
-SPOTIFY = "https://spotify-recently-played.jeffreyca.workers.dev/svg?user=31hnv2ufcutbgjtdkejxmk4ngpie&count=4&width=380&radius=17&header=0&logo=0&avatar=0&progress=0&username=off&bg_color=101012&artist_color=c9c1ba&meta_color=9c948d&accent_color=f05a28"
+SPOTIFY = "https://spotify-recently-played.jeffreyca.workers.dev/svg?user=31hnv2ufcutbgjtdkejxmk4ngpie&count=4&width=380&radius=17&header=0&logo=0&avatar=0&progress=0&username=off&bg_color=101012&artist_color=c9c1ba&meta_color=9c948d&accent_color=e11d2e"
+def cell(k, name, href, desc):
+    title = f'<a href="{href}"><b>{name}</b></a>' if href else f"<b>{name}</b>"
+    pic = img("card-"+k, "100%", name)
+    if href: pic = f'<a href="{href}">{pic}</a>'
+    return f'<td width="50%" valign="top">{pic}<br>{title}<br>{desc}</td>'
+work = ("<table>\n<tr>" + cell("impasto","Impasto POS","https://impasto-pos-system.vercel.app/","Restaurant POS and management system for IMPASTO.")
+  + cell("cubex","CUBEX",GH+"/Rubik-s-Cube-Solver","3×3 Rubik’s Cube solver, scanner, trainer and timer.") + "</tr>\n<tr>"
+  + cell("inkfolio","Inkfolio","https://inkfolio-dev.vercel.app/","Hand-drawn developer portfolio in HTML, CSS and JavaScript.")
+  + cell("planora","Planora","","[ADD DESCRIPTION AND LINK]") + "</tr>\n</table>")
 readme = f'''<p align="center">{img("hero", alt="Raed Mosaed, full-stack developer, founder and CEO of AMRIX")}</p>
 
 <p align="center">I turn ideas into working digital products, from interfaces to backends.<br>I run <a href="https://amrix.org"><b>AMRIX</b></a>, a web development company based in Egypt.</p>
@@ -130,14 +160,7 @@ readme = f'''<p align="center">{img("hero", alt="Raed Mosaed, full-stack develop
 
 <p>{img("title-work", alt="Selected work")}</p>
 
-<p align="center">{card("amrix", "https://amrix.org", "AMRIX", "100%")}<br><sub>My web development company. <a href="https://amrix.org">Visit amrix.org</a></sub></p>
-
-<p align="center">{card("impasto", "https://impasto-pos-system.vercel.app/", "Impasto POS")} {card("inkfolio", "https://inkfolio-dev.vercel.app/", "Inkfolio")}<br>
-<sub><b>Impasto POS:</b> restaurant POS and management system for IMPASTO. <a href="{GH}/Impasto-Pos-System">Code</a><br>
-<b>Inkfolio:</b> [ADD DESCRIPTION]. <a href="{GH}/Inkfolio-dev">Code</a></sub></p>
-
-<p align="center">{card("planora", "#planora-url-placeholder", "Planora")} {card("cubex", "#cubex-url-placeholder", "CUBEX")}<br>
-<sub><b>Planora:</b> [ADD DESCRIPTION AND LINK]<br><b>CUBEX:</b> [ADD DESCRIPTION AND LINK]</sub></p>
+{work}
 
 <p>{img("title-stack", alt="Across the stack")}</p>
 <p>{img("stack", alt="Technologies by layer")}</p>
@@ -154,7 +177,7 @@ Web applications, APIs and integrations, automation bots, and SaaS products.<br>
 <p align="center"><img src="{SPOTIFY.replace("&", "&amp;")}" width="380" alt="Spotify recently played"></p>
 <!-- END SPOTIFY -->
 
-<p>{img("footer", alt="Build. Innovate. Scale.")}</p>
+<p>{img("footer", alt="Raed Mosaed")}</p>
 '''
 (ROOT/"README.md").write_text(readme)
 
@@ -163,7 +186,7 @@ Web applications, APIs and integrations, automation bots, and SaaS products.<br>
 body.light{background:#fff;color:#1f2328}nav,main{max-width:894px;margin:16px auto;box-sizing:border-box}
 nav{display:flex;gap:8px;flex-wrap:wrap;padding:0 8px}button{padding:6px 14px;border:1px solid #888;border-radius:6px;background:none;color:inherit;cursor:pointer}
 main{border:1px solid #8886;border-radius:6px;padding:24px;transition:max-width .3s}main.phone{max-width:390px;padding:12px}
-img{max-width:100%;height:auto;vertical-align:middle}a{color:#4493f8}a img{transition:transform .2s}a img:hover{transform:translateY(-3px)}p{margin:0 0 16px}</style>
+img{max-width:100%;height:auto;vertical-align:middle}a{color:#4493f8}a img{transition:transform .2s}a img:hover{transform:translateY(-3px)}p{margin:0 0 16px}table{border-collapse:collapse;margin:0 0 16px}td{border:1px solid #8886;padding:12px}</style>
 <nav><button onclick="document.body.classList.toggle('light')">Light or dark</button><button onclick="document.querySelector('main').classList.toggle('phone')">Phone width</button><button id="m">Toggle motion</button></nav>
 <main><small>raedmosaed0 / README.md</small>
 ''' + readme + '''</main><script>let still=false;document.getElementById('m').onclick=()=>{still=!still;document.querySelectorAll('img[src^="./assets/"]').forEach(i=>i.setAttribute('src',i.getAttribute('src').replace(still?'assets/':'assets/static/',still?'assets/static/':'assets/')))}</script>''')
