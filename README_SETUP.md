@@ -13,9 +13,7 @@ On github.com: **Add file > Upload files**, drag in `README.md` and `assets`, th
 Unzip, then open `preview.html`. Spotify needs an internet connection.
 
 ## Placeholders to replace
-- `[ADD DESCRIPTION]` for Inkfolio
-- `[ADD DESCRIPTION AND LINK]` for Planora and CUBEX
-- `#planora-url-placeholder`, `#cubex-url-placeholder`
+- `[ADD DESCRIPTION AND LINK]` and a screenshot (`assets/shots/planora.png`) for Planora
 - `YOUR_LINKEDIN_URL`, `YOUR_EMAIL` (inside a hidden comment; move outside it to show)
 
 Edit these in `src/build.py` if you plan to regenerate.
@@ -24,7 +22,7 @@ Edit these in `src/build.py` if you plan to regenerate.
 | Effect | Local preview | GitHub README |
 |---|---|---|
 | CSS animation inside the SVGs (signals, floating, pulses, strokes) | Yes | Expected to work; confirm after upload |
-| Card hover lift, theme/width/motion buttons | Yes | No, preview only |
+| Image hover lift, theme/width/motion buttons | Yes | No, preview only |
 | Reduced-motion setting | Depends on browser | Depends on browser |
 
 No GIFs are needed. No JavaScript is used in the README.
