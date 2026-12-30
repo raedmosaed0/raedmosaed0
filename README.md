@@ -8,7 +8,7 @@
   <a href="https://www.tiktok.com/@raed_mosaed"><img src="./assets/buttons/tiktok.svg" height="40" alt="TikTok"></a>
 </p>
 
-<p><picture><img src="./assets/about.svg" width="100%" alt="About and experience. I’m a full-stack developer and the founder and CEO of AMRIX. I work across the frontend and backend, turning ideas into web applications, APIs, integrations, automation and bots. My current focus is sharpening my engineering skills and building projects that solve real problems."></picture></p>
+<p><picture><img src="./assets/about.svg" width="100%" alt="About and experience. I’m a Full-Stack Developer and the Founder &amp; CEO of AMRIX. I build modern digital experiences, from intuitive interfaces to powerful backend systems, web applications, SaaS products, automation, AI-powered solutions and custom bots. I’m passionate about web development, creating engaging digital experiences, and constantly improving my skills."></picture></p>
 
 <p><a href="https://amrix.org"><img src="./assets/amrix/amrix-card-v4.svg" width="100%" alt="AMRIX. Digital Solutions, Built to Scale. Raed Mosaed, Founder &amp; CEO. Visit amrix.org"></a></p>
 
