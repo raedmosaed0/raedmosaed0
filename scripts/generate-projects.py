@@ -39,87 +39,82 @@ def panel(w, h, left=True, right=True, top=False, bottom=False, r=18):
     y0, y1 = (1 if top else -40), (h - 1 if bottom else h + 40)
     return box(x0, y0, x1 - x0, y1 - y0, BG, r, f'stroke="{LINE}" stroke-width="2"')
 
-# ---------- cover art, 544 x 290 each ----------
+# ---------- cover art: red banners with animated icons, 544 x 290 each ----------
+W, INK = "#FFFFFF", "#17171A"
+CSS = (".bob{animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-12px)}}"
+       ".spin{animation:spin 14s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}"
+       ".sway{animation:sway 2.4s ease-in-out infinite}@keyframes sway{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}"
+       ".blink{animation:blink 3.5s infinite;transform-box:fill-box;transform-origin:center}@keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}"
+       ".pulse{animation:pulse 1.4s ease-in-out infinite}@keyframes pulse{50%{opacity:.25}}"
+       ".grow{animation:grow 3s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom}@keyframes grow{50%{transform:scaleY(.35)}}")
+
+def at(x, y, inner, cls="", delay=0):
+    """Place an icon, animating it around its own centre."""
+    return f'<g transform="translate({x} {y})"><g class="{cls}" style="animation-delay:-{delay}s">{inner}</g></g>'
+
+def red():
+    rings = "".join(f'<circle cx="272" cy="145" r="{r}" fill="none" stroke="{W}" stroke-opacity=".09" stroke-width="2"/>' for r in (100, 160, 225, 295))
+    return f'<linearGradient id="r" x2="1" y2="1"><stop stop-color="{RED}"/><stop offset="1" stop-color="#9E1C1C"/></linearGradient>' + box(0, 0, 544, 290, "url(#r)") + rings
+
+def line(d, w=8, col=W):
+    return f'<path d="{d}" fill="none" stroke="{col}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"/>'
+
 def art_404():
-    hoodie = ('M62 10 Q90 -8 118 10 L150 28 L178 112 L150 124 L136 82 L138 190 L42 190 L44 82 '
-              'L30 124 L2 112 L30 28 Z')
-    b = box(0, 0, 544, 290, "#EDEDEB")
-    b += text("404", 24, 190, 150, "Bold", "#111111") + text("Streetwear. New season.", 30, 224, 18, "Medium", "#55555A")
-    b += box(30, 244, 118, 28, "#111111", 3) + text("Shop now", 89, 263, 13, "Medium", "#FFFFFF", "middle")
-    b += (f'<g class="f" transform="translate(342 52)"><g><path d="{hoodie}" fill="#151517"/>'
-          f'<path d="M62 10 Q90 52 118 10 Q90 -2 62 10Z" fill="#2E2E33"/>'
-          f'<path d="M62 134H118L128 172H52Z" fill="#242428"/>'
-          f'<path d="M78 36V74M102 36V74" stroke="#EDEDEB" stroke-width="3"/>'
-          + text("404", 90, 110, 30, "Bold", "#FFFFFF", "middle") + '</g></g>')
-    tick = "".join(text("404.eg   free delivery   new drop", x, 18, 12, "Medium", "#FFFFFF") for x in (0, 290, 580))
-    b += box(0, 0, 544, 26, "#111111") + f'<g class="t">{tick}</g>'
-    return b, (".f>g{animation:f 4s ease-in-out infinite}@keyframes f{50%{transform:translateY(-10px)}}"
-               ".t{animation:t 12s linear infinite}@keyframes t{to{transform:translateX(-290px)}}")
+    bag = f'<path d="M-72 -46H72L84 88H-84Z" fill="{W}"/>' + line("M-34 -46V-62a34 34 0 0 1 68 0V-46", 10) + text("404", 0, 40, 50, "Bold", DEEP, "middle")
+    hanger = line("M0 -36a10 10 0 1 1 10 10L0 -16V-6M0 -6L-46 28H46Z", 7)
+    tag = f'<path d="M-24 0L0 -26L24 0V48H-24Z" fill="{INK}"/><circle cy="-6" r="6" fill="{W}"/>' + line("M-12 18H12M-12 32H12", 4)
+    return red() + at(272, 145, bag, "bob") + at(98, 132, hanger, "sway") + at(440, 124, tag, "sway", 1.2), CSS
 
 def art_impasto():
-    cream, orange, brown = "#FFF5EA", "#F15A29", "#3A231C"
-    b = box(0, 0, 544, 290, cream) + text("IMPASTO", 28, 46, 22, "Bold", orange)
-    b += text("Pizza & Pasta", 28, 128, 33, "Bold", brown) + text("Made fresh.", 28, 170, 33, "Bold", orange)
-    b += text("Modern Italian kitchen", 30, 204, 15, fill="#7A625A")
-    b += box(28, 226, 138, 34, orange, 17) + text("Explore menu", 97, 248, 13, "Medium", "#FFFFFF", "middle")
-    p = '<circle r="112" fill="#D9933F"/><circle r="96" fill="#C9401F"/><circle r="88" fill="#F7C65B"/>'
-    for i in range(6):
-        a = math.radians(i * 60)
-        p += f'<path d="M0 0L{112*math.cos(a):.1f} {112*math.sin(a):.1f}" stroke="{cream}" stroke-width="2" opacity=".7"/>'
-    for i in range(6):
-        a = math.radians(i * 60 + 30); x, y = 54 * math.cos(a), 54 * math.sin(a)
-        p += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="17" fill="#B8321B"/><circle cx="{x-5:.1f}" cy="{y-5:.1f}" r="3" fill="#E4654A"/>'
-    for x, y, a in ((2, -28, 20), (30, 8, -50), (-26, 14, 70), (-6, 74, -20), (-70, -22, 40)):
-        p += f'<ellipse cx="{x}" cy="{y}" rx="12" ry="6" fill="#3F7D3A" transform="rotate({a} {x} {y})"/>'
-    b += f'<g transform="translate(406 148)"><g class="s">{p}</g></g>'
-    return b, ".s{animation:s 24s linear infinite}@keyframes s{to{transform:rotate(360deg)}}"
+    pz = f'<circle r="96" fill="{W}"/><circle r="78" fill="none" stroke="{RED}" stroke-width="5"/>'
+    pz += "".join(line(f"M0 0L{96*math.cos(math.radians(a)):.0f} {96*math.sin(math.radians(a)):.0f}", 4, RED) for a in range(0, 360, 60))
+    pz += "".join(f'<circle cx="{48*math.cos(math.radians(a)):.0f}" cy="{48*math.sin(math.radians(a)):.0f}" r="13" fill="{DEEP}"/>' for a in range(30, 390, 60))
+    fork = line("M-18 -54V-22a18 18 0 0 0 36 0V-54M0 -54V60", 8)
+    knife = line("M0 60V-54C26 -40 26 -4 0 6", 8)
+    return red() + at(272, 145, pz, "spin") + at(92, 145, fork, "bob") + at(452, 145, knife, "bob", 1.5), CSS
 
 def art_dashboard():
-    orange, ink, grey = "#F15A29", "#2B2321", "#8A807C"
-    b = box(0, 0, 544, 290, "#FBF6F1") + box(0, 0, 112, 290, "#FFFFFF") + text("IMPASTO", 18, 34, 15, "Bold", orange)
-    b += box(10, 52, 92, 28, orange, 8) + text("Overview", 22, 71, 12, "Medium", "#FFFFFF")
-    for i, n in enumerate(("Orders", "Menu", "Tables", "Settings")):
-        b += text(n, 22, 108 + i * 34, 12, "Medium", grey)
-    b += text("Good morning, Chef.", 132, 36, 19, "Bold", ink)
-    b += box(424, 18, 102, 26, "#FFFFFF", 13) + f'<circle class="p" cx="440" cy="31" r="5" fill="#2E9E5B"/>' + text("Open", 454, 36, 12, "Medium", ink)
-    for i, (v, n) in enumerate((("48", "Orders"), ("12", "Preparing"), ("7", "Tables"))):
-        x = 132 + i * 134
-        b += box(x, 58, 126, 66, "#FFFFFF", 10) + text(v, x + 14, 92, 24, "Bold", orange if i == 0 else ink) + text(n, x + 14, 113, 11, "Medium", grey)
-    b += box(132, 136, 394, 138, "#FFFFFF", 10) + text("Sales this week", 148, 160, 12, "Medium", ink)
-    for i, h in enumerate((38, 56, 44, 68, 60, 88, 76)):
-        b += f'<rect class="b" style="animation-delay:{i*.12:.2f}s" x="{156+i*52}" y="{260-h}" width="28" height="{h}" rx="5" fill="{orange if i == 5 else "#F9B89F"}"/>'
-    return b, (".b{transform-box:fill-box;transform-origin:bottom;animation:g 5s ease-in-out infinite}"
-               "@keyframes g{0%{transform:scaleY(.25)}18%,100%{transform:scaleY(1)}}"
-               ".p{animation:p 2s infinite}@keyframes p{50%{opacity:.25}}")
+    b = red() + box(92, 34, 360, 222, W, 18) + box(92, 34, 360, 38, INK, 18) + box(92, 56, 360, 16, INK)
+    b += "".join(f'<circle cx="{114+i*20}" cy="53" r="6" fill="{c}"/>' for i, c in enumerate((RED, W, MUTE)))
+    b += box(92, 72, 58, 184, "#F3E3E3")
+    for i, y in enumerate((100, 136, 172, 208)):
+        b += box(108, y, 26, 22, RED if i == 0 else "#D9A9A9", 6)
+    gear = "".join(f'<rect x="-6" y="-31" width="12" height="14" rx="3" fill="{RED}" transform="rotate({a})"/>' for a in range(0, 360, 45))
+    gear += f'<circle r="18" fill="none" stroke="{RED}" stroke-width="11"/>'
+    bell = f'<path d="M-22 16C-14 8 -18 -22 0 -22S14 8 22 16Z" fill="{RED}"/><circle cy="24" r="6" fill="{RED}"/><circle cx="16" cy="-18" r="8" class="pulse" fill="{INK}"/>'
+    cart = line("M-28 -20H-18L-10 10H20L27 -10H-14", 6, RED) + f'<circle cx="-6" cy="22" r="5" fill="{RED}"/><circle cx="17" cy="22" r="5" fill="{RED}"/>'
+    b += at(202, 112, gear, "spin") + at(302, 114, bell, "sway") + at(400, 112, cart, "bob")
+    for i, h in enumerate((38, 62, 48, 84, 58, 74)):
+        b += f'<rect class="grow" style="animation-delay:-{i*.45:.2f}s" x="{178+i*42}" y="{238-h}" width="24" height="{h}" rx="5" fill="{RED if i % 2 == 0 else DEEP}"/>'
+    return b, CSS
 
 def art_tixora():
-    v, lav = "#7C4DFF", "#C9B8FF"
-    b = box(0, 0, 544, 290, "#140F26")
-    b += text("Tixora", 30, 66, 40, "Bold") + text("Ticket support for Discord", 32, 96, 15, fill=lav)
-    ticket = "M0 0H190V34A16 16 0 0 0 190 66V100H0V66A16 16 0 0 0 0 34Z"
-    b += (f'<g transform="translate(34 140) rotate(-7)"><path d="{ticket}" fill="{v}"/>'
-          f'<path d="M140 10V90" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="6 7"/>'
-          + text("Ticket", 26, 48, 26, "Bold") + text("#0042", 26, 74, 15, "Medium", "#E7DEFF") + '</g>')
-    for i, (y, w, who, msg, col) in enumerate(((34, 234, "Member", "I need help, please", "#241C42"),
-                                              (112, 244, "Tixora", "Ticket opened for you", "#33256B"),
-                                              (190, 222, "Support", "On it right now", "#241C42"))):
-        x = 272 if i != 1 else 280
-        b += (f'<g class="c" style="animation-delay:{i*.9:.1f}s">' + box(x, y, w, 64, col, 14)
-              + f'<circle cx="{x+30}" cy="{y+32}" r="15" fill="{(lav, v, RED)[i]}"/>'
-              + text(who, x + 56, y + 27, 13, "Bold", lav) + text(msg, x + 56, y + 48, 13) + '</g>')
-    return b, ".c{animation:c 7s ease-out infinite both}@keyframes c{0%{opacity:0}8%,92%{opacity:1}100%{opacity:0}}"
+    bot = line("M0 -74V-100", 8) + f'<circle class="pulse" cy="-106" r="12" fill="{W}"/>'
+    bot += box(-112, -28, 24, 56, W, 10) + box(88, -28, 24, 56, W, 10) + box(-92, -74, 184, 148, W, 38) + box(-70, -48, 140, 72, INK, 24)
+    bot += "".join(f'<rect class="blink" x="{x}" y="-27" width="22" height="30" rx="11" fill="{RED}"/>' for x in (-42, 20))
+    bot += line("M-28 46Q0 62 28 46", 7, RED)
+    shape = "M-46 -28H46V-10A10 10 0 0 0 46 10V28H-46V10A10 10 0 0 0 -46 -10Z"
+    ticket = f'<path d="{shape}" fill="{INK}"/>' + line("M-22 -8H22M-22 8H8", 5)
+    chat = f'<path d="M-46 -32H46V22H-14L-34 40V22H-46Z" fill="{W}"/>' + "".join(f'<circle class="pulse" style="animation-delay:-{i*.3}s" cx="{x}" cy="-5" r="7" fill="{RED}"/>' for i, x in enumerate((-22, 0, 22)))
+    return red() + at(272, 158, bot, "bob") + at(82, 150, ticket, "sway") + at(462, 118, chat, "bob", 1.5), CSS
 
 # ---------- grid ----------
 CARD_W, CARD_H, BTN_H = 600, 396, 96
 
+HEAD = 84  # the section heading lives inside the first row of cards, so it can never fall out of line
+
 def card(slug, art, title, kind, left, top):
     body, css = art()
-    b = panel(CARD_W, CARD_H, left, not left, top=False)
+    off = HEAD if top else 0
+    b = panel(CARD_W, CARD_H + off, left, not left, top=top)
+    if top and left:
+        b += box(32, 28, 8, 30, RED) + text("Featured projects", 64, 56, 37, "Bold")
+    b += f'<g transform="translate(0 {off})">'
     b += box(14, 14, 572, 382 + 40, BG2, 14)  # card continues into the button slice
     b += f'<clipPath id="a"><rect x="28" y="28" width="544" height="290" rx="10"/></clipPath>'
     b += f'<g clip-path="url(#a)"><g transform="translate(28 28)">{body}</g></g>'
     b += text(title, 30, 355, 28, "Bold") + text(kind, 30, 385, 17, "Medium", RED)
-    save(OUT / f"{slug}.svg", CARD_W, CARD_H, b, css)
+    save(OUT / f"{slug}.svg", CARD_W, CARD_H + off, b + "</g>", css)
 
 ICON_GH = ''.join(__import__("re").findall(r"<path[^>]*/>", (ROOT / "assets/tech-icons/27-github.svg").read_text()))
 
@@ -138,12 +133,8 @@ def strip(name, w, left, right, bottom, buttons):
     b += box(cx0, -30, cx1 - cx0, 110, BG2, 14) + buttons
     save(OUT / f"{name}.svg", w, BTN_H, b)
 
-# heading: same look as the Technology stack bar
-save(OUT / "head.svg", 1200, 84,
-     panel(1200, 84, top=True) + box(32, 28, 8, 30, RED) + text("Featured projects", 64, 56, 37, "Bold"))
-
-card("404-store", art_404, "404 Store", "Streetwear e-commerce concept", True, False)
-card("impasto", art_impasto, "IMPASTO", "Restaurant website", False, False)
+card("404-store", art_404, "404 Store", "Streetwear e-commerce concept", True, True)
+card("impasto", art_impasto, "IMPASTO", "Restaurant website", False, True)
 card("impasto-dashboard", art_dashboard, "IMPASTO Dashboard", "Restaurant admin interface", True, False)
 card("tixora", art_tixora, "Tixora Ticket Bot", "Discord support bot", False, False)
 
