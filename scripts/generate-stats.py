@@ -118,15 +118,21 @@ FLAME = ('<defs>' + grad("g1", "#FF5A1F", "#E5202E") + grad("g2", "#FFC531", "#F
          '<circle cy="-20" r="36" fill="url(#glow)"><animate attributeName="opacity" dur="1.6s" repeatCount="indefinite" values=".6;1;.6"/></circle>'
          + flame(OUTER, "g1", 1.5) + flame(MIDDLE, "g2", 1.1) + flame(CORE, "g3", 0.8) + '</g>')
 
+if not current:  # streak broken: the flame goes out (grey, no glow, no movement) until a new streak starts
+    FLAME = ('<g transform="translate(904 67)">'
+             + "".join(f'<path fill="{fill}" d="{shape}"/>' for shape, fill in
+                       ((OUTER[0], "#4A4A4F"), (MIDDLE[0], "#66666C"), (CORE[0], "#85858B"))) + '</g>')
+
+ACCENT = RED if current else "#66666C"  # ring and label turn grey with the flame
 right = panel(600)
 for x, value, label, sub in ((707, total, "Total Contributions", "Last 12 months"),
                              (1101, longest, "Longest Streak", span(longest_start, longest))):
     right += t(x, 112, f"{value:,}", 36, TXT, 700) + t(x, 154, label, 17) + t(x, 188, sub, 14, MUTE)
 right += ('<rect x="805" y="45" width="1" height="170" fill="#292929"/><rect x="1003" y="45" width="1" height="170" fill="#292929"/>'
-          f'<circle cx="904" cy="102" r="50" fill="none" stroke="{RED}" stroke-width="6"/>'
+          f'<circle cx="904" cy="102" r="50" fill="none" stroke="{ACCENT}" stroke-width="6"/>'
           '<ellipse cx="904" cy="50" rx="24" ry="22" fill="#17171A"/>'
           + FLAME
-          + t(904, 115, current, 36, TXT, 700) + t(904, 188, "Current Streak", 17, RED, 700)
+          + t(904, 115, current, 36, TXT, 700) + t(904, 188, "Current Streak", 17, ACCENT, 700)
           + t(904, 214, current_span, 14, MUTE))
 
 # same size and position as the "Featured projects" heading
