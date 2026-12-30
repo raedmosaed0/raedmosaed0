@@ -1,9 +1,8 @@
-"""Builds banner, AMRIX card, section titles and project cards. Text becomes vector paths.
-Needs: pip install fonttools pillow cairosvg, plus Poppins (set FONT_DIR if elsewhere)."""
-import base64, io, os, pathlib, cairosvg
+"""Builds banner, AMRIX card, section titles and buttons. Text becomes vector paths.
+Needs: pip install fonttools, plus Poppins (set FONT_DIR if elsewhere)."""
+import os, pathlib
 from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
-from PIL import Image
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FD = pathlib.Path(os.environ.get("FONT_DIR", "/usr/share/fonts/truetype/google-fonts"))
 BG, BG2, RED, DEEP, TXT, MUTE, LINE = "#0D0D0F", "#141416", "#EF3434", "#C62828", "#F5F5F5", "#929292", "#292929"
@@ -44,35 +43,34 @@ svg("assets/amrix/amrix-card.svg", 1200, 340,
     + text("FOUNDER & CEO", 906, 92, 19, "Medium", RED, 3) + text("Raed Mosaed", 906, 128, 28, "Medium")
     + text("amrix.org", 906, 292, 24, "Medium", RED))
 
-for name, label in (("projects", "Featured projects"), ("stack", "Technology stack"), ("stats", "GitHub activity"),
-                    ("about", "About and experience"), ("contact", "Get in touch")):
+for name, label in (("stack", "Technology stack"), ("stats", "GitHub activity"), ("contact", "Get in touch")):
     (ROOT / f"assets/title-{name}.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="70" viewBox="0 0 1200 70">'
         f'<rect y="14" width="1200" height="54" rx="10" fill="{BG}"/><rect x="24" y="30" width="6" height="22" fill="{RED}"/>'
         + text(label, 48, 51, 28, "Bold") + "</svg>")
 
-def shot(name, w, h):
-    im = Image.open(ROOT / f"assets/projects/shots/{name}.png").convert("RGB")
-    s = (min if name == "tixora" else max)(w / im.width, h / im.height)
-    im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
-    c = Image.new("RGB", (w, h), BG2); c.paste(im, ((w - im.width) // 2, (h - im.height) // 2 if name == "tixora" else 0))
-    b = io.BytesIO(); c.save(b, "PNG")
-    return "data:image/png;base64," + base64.b64encode(b.getvalue()).decode()
+def button(name, label, icon, primary=False):
+    f = FONTS["Medium"]; cm = f.getBestCmap(); k = 17 / f["head"].unitsPerEm
+    tw = sum(f.getGlyphSet()[cm[ord(c)]].width for c in label) * k
+    w = round(tw + 66); ink = "#FFFFFF" if primary else TXT; col = "#FFFFFF" if primary else RED
+    (ROOT / f"assets/buttons/{name}.svg").write_text(
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="40" viewBox="0 0 {w} 40">'
+        f'<rect x="1" y="1" width="{w-2}" height="38" rx="9" fill="{RED if primary else BG}" stroke="{RED}" stroke-width="2"/>'
+        f'<g transform="translate(18 11) scale(.75)" fill="{col}">{ICONS[icon].replace("COL", col)}</g>'
+        + text(label, 46, 26, 17, "Medium", ink) + "</svg>")
 
-def card(name, title, kind, wide=False):
-    w, h, ih = (1200, 660, 540) if wide else (600, 420, 310)
-    if (ROOT / f"assets/projects/shots/{name}.png").exists():
-        art = f'<image x="16" y="16" width="{w-32}" height="{ih}" href="{shot(name, w-32, ih)}"/>'
-    else:  # no screenshot yet: typographic cover
-        art = (f'<rect x="16" y="16" width="{w-32}" height="{ih}" fill="{BG2}"/>'
-               + text(title, 190, 195, 84, "Bold") + f'<rect x="194" y="222" width="212" height="6" fill="{RED}"/>')
-    body = art + f'<rect x="16" y="{ih+16}" width="{w-32}" height="4" fill="{RED}"/>' \
-         + text(title, 26, h-48, 34 if wide else 30, "Bold") + text(kind, 26, h-18, 18, "Medium", RED)
-    out = f"assets/projects/{name}.svg"; svg(out, w, h, body)
-    cairosvg.svg2png(url=str(ROOT / out), write_to=str(ROOT / out.replace(".svg", ".png")))
-    (ROOT / out).unlink()
+def brand(path):
+    return "".join(__import__("re").findall(r"<path[^>]*/>", (ROOT / path).read_text()))
 
-card("404-store", "404 Store", "Streetwear e-commerce concept", True)
-card("impasto", "IMPASTO", "Restaurant website")
-card("impasto-dashboard", "IMPASTO Dashboard", "Restaurant admin interface")
-card("publi", "Publi", "Details coming")
-card("tixora", "Tixora Ticket Bot", "Discord support bot")
+line = 'fill="none" stroke="COL" stroke-width="2" stroke-linejoin="round"'
+ICONS = {
+    "github": brand("assets/tech-icons/27-github.svg"),
+    "instagram": brand("assets/buttons/instagram-logo.svg"),
+    "web": f'<g {line}><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c-7 6-7 14 0 20M12 2c7 6 7 14 0 20"/></g>',
+    "mail": f'<g {line}><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M3 6l9 7 9-7"/></g>',
+    "user": f'<g {line}><circle cx="12" cy="8" r="5"/><path d="M3 22c1-10 17-10 18 0"/></g>',
+    "demo": '<path d="M5 2l17 10L5 22z"/>',
+}
+for args in (("github", "GitHub", "github"), ("website", "amrix.org", "web", True), ("portfolio", "Portfolio", "user"),
+             ("email", "Email", "mail"), ("instagram", "Instagram", "instagram"),
+             ("demo", "Live demo", "demo", True), ("repo", "Repository", "github")):
+    button(*args)
