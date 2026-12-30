@@ -11,8 +11,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/generate-stats.py
+      - run: python3 scripts/generate-activity.py
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/stats.svg
+          git add assets/stats.svg assets/activity.svg
           git diff --cached --quiet || (git commit -m "Update stats" && git push)
