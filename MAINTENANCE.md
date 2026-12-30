@@ -15,3 +15,5 @@ After changing the stack heading, run the graphics script, then the marquee scri
 **Check:** `python scripts/validate-assets.py`
 
 **Stats:** `.github/workflows/stats.yml` rebuilds `assets/stats.svg` daily. Run it by hand from the Actions tab.
+
+**Activity/name animation:** `scripts/generate-activity.py` builds `assets/activity.svg` (change `NAME` or colours there). The stats workflow rebuilds it daily.

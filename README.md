@@ -29,3 +29,6 @@
   <a href="https://www.linkedin.com/in/raed-mosaed-87h"><img src="./assets/buttons/linkedin.svg" height="40" alt="LinkedIn"></a>
   <a href="https://www.tiktok.com/@raed_mosaed"><img src="./assets/buttons/tiktok.svg" height="40" alt="TikTok"></a>
 </p>
+
+
+<p><img src="./assets/activity.svg" width="100%" alt="GitHub contribution activity that turns into the name Raed Mosaed"></p>
