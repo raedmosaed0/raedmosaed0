@@ -13,3 +13,5 @@ Keep the grid images on one line with no spaces between them, or gaps appear.
 After changing the stack heading, run the graphics script, then the marquee script.
 
 **Check:** `python scripts/validate-assets.py`
+
+**Stats:** `.github/workflows/stats.yml` rebuilds `assets/stats.svg` daily. Run it by hand from the Actions tab.
