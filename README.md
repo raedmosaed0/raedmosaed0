@@ -19,8 +19,7 @@
 
 <p><a href="https://amrix.org"><img src="./assets/amrix/amrix-card-v4.svg" width="100%" alt="AMRIX. Digital Solutions, Built to Scale. Raed Mosaed, Founder &amp; CEO. Visit amrix.org"></a></p>
 
-<p><picture><img src="./assets/title-stats.svg" width="100%" alt="GitHub activity"></picture></p>
-<p><picture><img src="./assets/stats.svg" width="100%" alt="GitHub contributions and streaks over the last 12 months"></picture></p>
+<p><picture><img src="./assets/stats.svg" width="100%" alt="GitHub activity: contributions, streaks, stars, commits, pull requests and issues"></picture></p>
 <p><picture><img src="./assets/title-contact.svg" width="100%" alt="Get in touch"></picture></p>
 <p align="center">Have something to build? <a href="mailto:raedmosaed0@gmail.com"><b>raedmosaed0@gmail.com</b></a></p>
 <p align="center">
