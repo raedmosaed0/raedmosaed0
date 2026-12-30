@@ -20,15 +20,4 @@
 <p><a href="https://amrix.org"><img src="./assets/amrix/amrix-card-v4.svg" width="100%" alt="AMRIX. Digital Solutions, Built to Scale. Raed Mosaed, Founder &amp; CEO. Visit amrix.org"></a></p>
 
 <p><picture><img src="./assets/stats.svg" width="100%" alt="GitHub activity: contributions, streaks, stars, commits, pull requests and issues"></picture></p>
-<p><picture><img src="./assets/title-contact.svg" width="100%" alt="Get in touch"></picture></p>
-<p align="center">Have something to build? <a href="mailto:raedmosaed0@gmail.com"><b>raedmosaed0@gmail.com</b></a></p>
-<p align="center">
-  <a href="https://raed-mosaed.vercel.app/"><img src="./assets/buttons/portfolio.svg" height="40" alt="Portfolio"></a>
-  <a href="mailto:raedmosaed0@gmail.com"><img src="./assets/buttons/email.svg" height="40" alt="Email"></a>
-  <a href="https://instagram.com/raed_mosaed"><img src="./assets/buttons/instagram.svg" height="40" alt="Instagram"></a>
-  <a href="https://www.linkedin.com/in/raed-mosaed-87h"><img src="./assets/buttons/linkedin.svg" height="40" alt="LinkedIn"></a>
-  <a href="https://www.tiktok.com/@raed_mosaed"><img src="./assets/buttons/tiktok.svg" height="40" alt="TikTok"></a>
-</p>
-
-
 <p><img src="./assets/activity.svg" width="100%" alt="GitHub contribution activity that turns into the name Raed Mosaed"></p>
